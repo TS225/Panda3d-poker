@@ -1,0 +1,64 @@
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors of
+this software dedicate any and all copyright interest in the software to
+the public domain. We make this dedication for the benefit of the public
+at large and to the detriment of our heirs and successors. We intend this
+dedication to be an overt act of relinquishment in perpetuity of all
+present and future rights to this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org/>
+
+
+WHAT THIS APPLIES TO IN THIS RELEASE
+------------------------------------
+
+Every line of Python written for this project, in every folder:
+
+    main.py  launcher.py  drive.py  town.py  vehicle.py  player.py  pub.py
+    police.py  lights.py  laps.py  crash.py  audio.py  radio.py  fonts.py
+    geom.py  helicopter.py  ship_art.py  pinball.py  poker.py  pool.py
+    version.py
+
+    games/Pinball/  games/Pool/  games/Poker/  games/skijump_v2/
+    games/Teddytown/  games/Periodictable/  games/AlienShip/
+
+The compiled program is the same code, so `Drive.exe` and the `Drive.dist`
+folder carry these terms too.
+
+The six Ogg Vorbis songs of the car radio, `audio_ogg/*.ogg` and the byte-identical
+copies in `games/Pinball/audio/`, are released into the public domain on the same
+terms; their folder holds the same text as `audio_ogg/LICENSE.txt`.
+
+The pictures the game draws itself on the first run - Poker's card faces and felt,
+AlienShip's compass art, every sound effect in `sounds/` - are output of this code,
+so they are public domain as well.
+
+WHAT THIS DOES NOT APPLY TO
+---------------------------
+
+Third-party libraries keep their own licences; their texts are in `licenses/` and
+`licenses/README.md` lists which file is which.
+
+Third-party art keeps its own licence, and the file travels in the folder it covers:
+
+    assets/kenney_car-kit/License.txt        Kenney's car kit, CC0
+    assets/fonts/LICENSE.txt                 the DejaVu faces (Bitstream Vera derived)
+    games/AlienShip/assets/Modular SciFi MegaKit[Standard]/License_Standard.txt
+                                             Quaternius' SciFi kit, CC0
+    licenses/CC0-1.0.txt                     the CC0 text, for the two folders above
+
+Everything else is public domain under the text at the top of this file.

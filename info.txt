@@ -1,0 +1,78 @@
+Poker - two players at a saloon table (you, and the banker)
+===========================================================
+
+Run it
+------
+    p3dgame poker                       # wrapper, works from any folder
+    python poker_v1.py                  # or run it in this folder
+    python poker_v1.py --offscreen      # no window (used by the tests)
+    python poker_v1.py --help           # the summary above
+
+First run draws every texture with Pillow into assets/ (52 card faces, felt,
+wood, plaster, poster, chips, paste box) and synthesises the card-handling
+clips into sounds/ - no binary assets are kept in the folder.
+
+Controls
+--------
+    Esc or q          leave the saloon (prints the cash you finished with)
+    1 .. 5            the raise steps on the sheet in front of you
+    6                 the passive play: Call at the betting, Keep all at the draw
+    7                 Fold, give up this hand
+                        The number is fixed to the kind of play, so "6 Call"
+                        always reads the same way however many options are legal.
+    1 .. 3            after the banker talks, answer with one of the three
+                        lines shown; your answer is echoed under the pot
+    8                 switch the draw between auto and manual
+    left mouse button
+                at the draw: click one of your five cards to flip its plate
+                        between KEEP and DRAW; click the Go plate when you are
+                        done and exactly the marked cards are dealt again
+                at any other time: click the plate you want, instead of a key
+
+    Your own row is printed on the felt: the number 1..5 above each card (it is
+    also the quantity to draw for that card in auto mode) and a Keep / Draw plate
+    under it, which is what a click flips. In auto mode the number keys give a
+    quantity and the logical choice picks the weakest cards; in manual mode the
+    keys do nothing at the draw and the pointer does the picking.
+
+This Panda3D build pins every Direct widget to the vertical centre of the window,
+so the sheet is drawn with OnscreenText strips instead of DirectButton rows. Rows
+and plates are measured against the window they are drawn in - light text on a
+near-black plate, sized as large as its letters and the felt edge allow - and
+the felt itself carries the printed slot numbers and status plates.
+
+The game
+--------
+    five-card draw, one spot for the banker
+    both seats start on 500 chips, ante is 10
+    a single bet or raise may never exceed 100, at most 3 per betting round
+    betting round, draw, betting round, showdown
+    hands keep going until a seat cannot ante, or you press Esc
+
+Your five cards sit in the near row, the banker's five further up the felt. All
+ten lie flat at the same angle, squared up like a real hand; yours are turned
+face up as they land, while the banker's show the blue checkerboard back until
+the showdown, when he turns them over for you to see. The winning row lifts.
+Cards slide off the pack, snap onto the felt, riffle into the discard, chips
+clink into the pot - all from the synthesised clips in poker_sfx.py.
+
+Files
+-----
+    poker_rules.py      cards, hand ranking, betting, the banker's policy
+    poker_art.py        card faces, slot numbers, status plates, room textures
+    poker_sfx.py        the WAV clips (slide, snap, riffle, chip, pot, talk)
+    poker_geom.py       mesh builder (quads, boxes, cylinders, felt inlay)
+    poker_props.py      the saloon: floor, walls, poster, bar, barrels, lamp
+    poker_table.py      deck pack, paste box, cards, chips, marks, tweens
+    poker_chatter.py    the banker's lines and your three possible answers
+    poker_v1.py         the window, the betting loop, the sheet of options
+
+Tests (all plain unittest, run the file)
+----------------------------------------
+    python test_poker.py       25  rules, ranking, betting, the money book
+    python test_hand_loop.py    3  whole hands start to finish, 200 of them
+    python test_chatter.py      8  every event has a line, answers never repeat
+    python test_art.py          4  the blue checkered back, all 52 faces, plates
+    python test_sfx.py          4  clips exist, are PCM, are not silent
+    python test_flow.py        16  the window: sheet, deal, taskMgr pacing,
+                                    the marked draw, clicks, where pixels land
